@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helens Boktips — Must-Read Skönlitteratur 2025–2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+        :root {
+            --bg: #faf7f2;
+            --card-bg: #ffffff;
+            --text: #2c2c2c;
+            --text-muted: #6b6b6b;
+            --accent: #b8860b;
+            --accent-light: #f5e6c8;
+            --border: #e8e0d4;
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+
+        header .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .intro {
+            max-width: 780px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .intro .note {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 0.8rem 1rem;
+            margin-top: 1rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .main-layout {
+            display: flex;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 1.5rem;
+            width: 280px;
+            flex-shrink: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            margin-top: 0;
+        }
+
+        .sidebar h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+
+        .sidebar .progress {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.15s;
+        }
+
+        .sidebar li:hover {
+            background: var(--accent-light);
+        }
+
+        .book-card.read {
+            background: #f2f9f2;
+            border-left: 4px solid #7ab87a;
+        }
+
+        .book-card.read .book-title {
+            color: #5a8f5a;
+        }
+
+        .book-card.read .book-rank {
+            background: #7ab87a;
+        }
+
+        .sidebar input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .sidebar .book-num {
+            color: var(--accent);
+            font-weight: 700;
+            min-width: 1.4em;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .book-list {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+        }
+
+        .book-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: box-shadow 0.2s;
+        }
+
+        .book-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .book-rank {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--accent);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .book-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .book-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .book-title em {
+            font-style: italic;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .book-author {
+            font-size: 1.05rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .book-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .tag-swedish { background: #cce5ff; color: #004085; }
+        .tag-translated { background: #fff3cd; color: #856404; }
+        .tag-genre { background: #f0e6f6; color: #6f42c1; }
+        .tag-award { background: #d4edda; color: #155724; }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .book-summary { margin-bottom: 1rem; }
+        .book-summary p { font-size: 0.95rem; }
+        .book-reviews { margin-bottom: 1rem; }
+        .book-reviews p { font-size: 0.95rem; }
+
+        .book-verdict {
+            background: #fdf8f0;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .book-verdict p {
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .buy-links {
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .buy-links .buy-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .buy-links a {
+            display: inline-block;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+
+        .buy-links a:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .buy-links .btn-bokus {
+            background: #2a4b2a;
+            color: #fff;
+        }
+
+        .buy-links .btn-adlibris {
+            background: #c0392b;
+            color: #fff;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .book-card { padding: 1.4rem; }
+            .book-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Helens Boktips</h1>
+    <p class="subtitle">Must-read skönlitteratur 2025–2026 — rankad, recenserad &amp; rekommenderad</p>
+</header>
+
+<div class="intro">
+    <p>En handplockad lista över de viktigaste skönlitterära böckerna från 2025 och 2026, tillgängliga på svenska. Rankade efter recensionsmottagande, litterära priser, kvalitet och läsupplevelse.</p>
+    <div class="note">
+        <strong>Om listan:</strong> Sammanställd med hjälp av internationella och svenska recensioner samt litteraturpriser. Böckerna är utgivna 2025–2026 och finns tillgängliga i svensk översättning eller på originalspråket svenska. Senast uppdaterad juni 2026.
+    </div>
+</div>
+
+<div class="main-layout">
+
+<aside class="sidebar">
+    <h2>Läslista</h2>
+    <div class="progress"><span id="read-count">0</span> av 20 lästa</div>
+    <ul id="checklist">
+        <li><input type="checkbox" data-book="0"><span class="book-num">1.</span><span>James (Everett)</span></li>
+        <li><input type="checkbox" data-book="1"><span class="book-num">2.</span><span>Kött (Szalay)</span></li>
+        <li><input type="checkbox" data-book="2"><span class="book-num">3.</span><span>Liken vi begravde (Wolff)</span></li>
+        <li><input type="checkbox" data-book="3"><span class="book-num">4.</span><span>Jag tar inte farväl (Kang)</span></li>
+        <li><input type="checkbox" data-book="4"><span class="book-num">5.</span><span>Intermezzo (Rooney)</span></li>
+        <li><input type="checkbox" data-book="5"><span class="book-num">6.</span><span>Fråga 7 (Flanagan)</span></li>
+        <li><input type="checkbox" data-book="6"><span class="book-num">7.</span><span>Skapelsesjön (Kushner)</span></li>
+        <li><input type="checkbox" data-book="7"><span class="book-num">8.</span><span>The Safekeep (van der Wouden)</span></li>
+        <li><input type="checkbox" data-book="8"><span class="book-num">9.</span><span>Taiwan Travelogue (Yáng)</span></li>
+        <li><input type="checkbox" data-book="9"><span class="book-num">10.</span><span>Raja the Gullible (Alameddine)</span></li>
+        <li><input type="checkbox" data-book="10"><span class="book-num">11.</span><span>Ultravåld (Schunnesson)</span></li>
+        <li><input type="checkbox" data-book="11"><span class="book-num">12.</span><span>Cahokia Jazz (Spufford)</span></li>
+        <li><input type="checkbox" data-book="12"><span class="book-num">13.</span><span>The Land in Winter (Miller)</span></li>
+        <li><input type="checkbox" data-book="13"><span class="book-num">14.</span><span>Den stora cirkeln (Shipstead)</span></li>
+        <li><input type="checkbox" data-book="14"><span class="book-num">15.</span><span>När tranorna... (Ridzén)</span></li>
+        <li><input type="checkbox" data-book="15"><span class="book-num">16.</span><span>The Adversary (Crummey)</span></li>
+        <li><input type="checkbox" data-book="16"><span class="book-num">17.</span><span>Vigil (Saunders)</span></li>
+        <li><input type="checkbox" data-book="17"><span class="book-num">18.</span><span>Vi löser mord (Osman)</span></li>
+        <li><input type="checkbox" data-book="18"><span class="book-num">19.</span><span>Ellen Lind... (Randin)</span></li>
+        <li><input type="checkbox" data-book="19"><span class="book-num">20.</span><span>John of John (Stuart)</span></li>
+    </ul>
+</aside>
+
+<div class="book-list">
+
+    <!-- 1 -->
+    <div class="book-card">
+        <div class="book-rank">1</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">James <em>(originaltitel: James)</em></div>
+                <div class="book-author">Percival Everett</div>
+            </div>
+            <div class="stars">★★★★★</div>
+        </div>
+        <div class="book-meta">Översatt av Niclas Hval · Albert Bonniers Förlag, 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">Pulitzerpriset 2025</span>
+            <span class="tag tag-genre">Historisk fiction</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>En nytolkning av Mark Twains klassiker berättad ur Jims perspektiv — den förslavade mannen som i originalet mest är en bifigur. Everett ger Jim ett rikt inre liv, en hemlig bildning och ett medvetet dubbelspel: han talar ett språk inför vita och ett annat för sig själv. Romanen blandar humor, sorg och skarp samhällskritik.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Hyllad närmast unisont. Vann Pulitzerpriset 2025 och Andrew Carnegie Medal. <em>The New York Times</em> kallade den en av årtiondets viktigaste amerikanska romaner. Svenska recensenter har lyft fram den eleganta balansen mellan underhållning och djup.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Det här är boken som alla kommer prata om. Everett lyckas med konststycket att skriva en roman som fungerar både som fristående berättelse och som briljant litterär dialog med en klassiker. Språket är finurligt, karaktärerna levande, och den politiska udden är vass utan att bli pekpinnig. Starkaste rekommendationen.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=James+Percival+Everett" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=James+Percival+Everett" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="book-card">
+        <div class="book-rank">2</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Kött <em>(originaltitel: Flesh)</em></div>
+                <div class="book-author">David Szalay</div>
+            </div>
+            <div class="stars">★★★★★</div>
+        </div>
+        <div class="book-meta">Översatt av Amanda Svensson · Albert Bonniers Förlag, 2026 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">Bookerpriset 2025</span>
+            <span class="tag tag-genre">Samtidsroman</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Szalay följer en rad sammanlänkade berättelser som kretsar kring kroppen — begär, åldrande, sjukdom, intimitet. Den ungersk-brittiske författaren skildrar med kylig precision och ömhet hur vi lever i och genom våra kroppar. Kort, koncentrerad och oförglömlig.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vann Bookerpriset 2025 — Szalay blev den första ungersk-brittiske författaren att ta hem priset. Svenska recensenter på Dagens ETC beskrev boken som en roman som kan "lösa läskrisen bland män". Hyllad för sin precision och emotionella kraft.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En Bookerprisvinnare som faktiskt förtjänar priset. Szalay skriver med en sällsynt kombination av intellektuell skärpa och rå mänsklighet. Varje berättelse bär en hel värld. Kort nog att läsa på en helg, stark nog att bära med sig länge.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=K%C3%B6tt+David+Szalay" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=K%C3%B6tt+David+Szalay" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="book-card">
+        <div class="book-rank">3</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Liken vi begravde</div>
+                <div class="book-author">Lina Wolff</div>
+            </div>
+            <div class="stars">★★★★★</div>
+        </div>
+        <div class="book-meta">Albert Bonniers Förlag, 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-swedish">Svensk</span>
+            <span class="tag tag-award">Augustpriset 2025</span>
+            <span class="tag tag-genre">Svart humor / Krim</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Systrarna Jolly och Peggy växer upp som fosterhemsplacerade i mörkaste Skåne, bland pedofiler och sadister. Ett olöst dubbelmord hänger tungt över bygden. Wolff blandar det groteska med det vackra i en episodisk, komiskt vandrande kriminalberättelse med spår av både Bolaño och Kerstin Ekman.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vann Augustpriset 2025 — Wolffs andra. UNT kallade den "kort och helt enkelt fantastisk". DN berömde prosan som "går så fort, så lätt!" Juryn lyfte fram det flödande språket och de drastiska vändningarna som drar skratt ur djupet.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Wolff är en av de mest unika rösterna i svensk litteratur just nu. Hon skriver om mörker och våld med en sorts galghumoristisk glädje som aldrig blir cynisk. Den här boken är varm och grym, lätt och mörk — inte som en dualism utan som en väv som låter läsaren se världen som den är. Oumbärlig.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Liken+vi+begravde+Lina+Wolff" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Liken+vi+begravde+Lina+Wolff" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="book-card">
+        <div class="book-rank">4</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Jag tar inte farväl <em>(originaltitel: 작별하지 않는다)</em></div>
+                <div class="book-author">Han Kang</div>
+            </div>
+            <div class="stars">★★★★★</div>
+        </div>
+        <div class="book-meta">Översatt till svenska · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">Nobelpristagare 2024</span>
+            <span class="tag tag-genre">Historisk / Poetisk</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Mitt i en snöstorm reser en kvinna till ön Jeju för att ta hand om sin sjuka väninnas papegoja. Där konfronteras hon med öns traumatiska historia — massakern 1948 då tiotusentals civila dödades. Verklighet, dröm och minne flyter samman i en meditativ roman om sorg, vänskap och hur vi bär historiens våld.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p><em>The Guardian</em> kallade den "ett mästerverk från Nobelpristagaren". Boken befäste Han Kangs ställning efter Nobelvinsten 2024. Recensenter berömmer genomgående den poetiska prosan och den historiska tyngden. Vissa finner den långsam, men de flesta ser det som en styrka.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Han Kang skriver som ingen annan — stilla, smärtsam och oändligt vacker. Den här romanen kräver tålamod men ger tillbaka hundrafalt. Ett av de starkaste verken från en samtida Nobelpristagare, och en påminnelse om litteraturens förmåga att göra historia levande och personlig.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Jag+tar+inte+farv%C3%A4l+Han+Kang" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Jag+tar+inte+farv%C3%A4l+Han+Kang" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="book-card">
+        <div class="book-rank">5</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Intermezzo <em>(originaltitel: Intermezzo)</em></div>
+                <div class="book-author">Sally Rooney</div>
+            </div>
+            <div class="stars">★★★★★</div>
+        </div>
+        <div class="book-meta">Översatt av Stillman Jägersköld Peyre · Norstedts, 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-genre">Samtidsroman</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Två bröder — den socialt kompetente juristen Peter och den tillbakadragne schackspelaren Ivan — hanterar sin fars död på helt olika sätt. Deras relationer till kvinnorna i sina liv tvingar fram frågor om intimitet, klass och vad det innebär att faktiskt känna en annan människa. Rooneys mest ambitiösa roman hittills.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Genomgående starka recensioner. Många kritiker ser den som Rooneys bästa verk — mer komplex och emotionellt mogen än <em>Normal People</em>. <em>The Guardian</em> gav fem stjärnor. Vald till Goodreads Choice Award 2025 i kategorin fiction.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Rooney visar att hon inte bara är en generationsröst utan en författare med ökande djup. Brödrarelationen är ovanligt välskriven, och Ivan — den udda, tysta brodern — är hennes bästa karaktär hittills. Lättillgänglig men aldrig ytlig. Perfekt för dig som vill ha en gripande samtidsroman.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Intermezzo+Sally+Rooney" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Intermezzo+Sally+Rooney" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="book-card">
+        <div class="book-rank">6</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Fråga 7 <em>(originaltitel: Question 7)</em></div>
+                <div class="book-author">Richard Flanagan</div>
+            </div>
+            <div class="stars">★★★★★</div>
+        </div>
+        <div class="book-meta">Översatt av Niclas Hval · Albert Bonniers Förlag, 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">Etta på boktoppen</span>
+            <span class="tag tag-genre">Autofiktion / Historisk</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Inspirerad av en fråga i en Tjechov-novell ställer sig Flanagan den omöjliga frågan: "Varför gör vi det vi gör mot varandra?" Han upptäcker att hans eget liv vilar på svampmolnet över Hiroshima 1945 — och väver samman kärnvapnens historia, sin familjs öde och reflektioner om kärlek, skuld och tillvarons bräcklighet.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Bokerprisvinnaren Flanagan i toppform. Gick rakt in som etta på svenska boktoppen 2025. Kristianstadsbladet skrev att han "fångar hela tillvaron i en fråga". Falukuriren kallade det "några av de starkaste boksidor jag någonsin läst". Genomgående 4–5 av 5 i svenska recensioner.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En bok som är svår att kategorisera och omöjlig att glömma. Flanagan rör sig fritt mellan historia, memoar och filosofi, och resultatet är ett verk som känns både intimt och episkt. Kort nog att läsa på en kväll, men du kommer tänka på den i veckor.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Fr%C3%A5ga+7+Richard+Flanagan" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Fr%C3%A5ga+7+Richard+Flanagan" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="book-card">
+        <div class="book-rank">7</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Skapelsesjön <em>(originaltitel: Creation Lake)</em></div>
+                <div class="book-author">Rachel Kushner</div>
+            </div>
+            <div class="stars">★★★★½</div>
+        </div>
+        <div class="book-meta">Översatt till svenska · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-genre">Thriller / Litterär fiction</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>En amerikansk ex-agent infiltrerar en radikal miljökommun i södra Frankrike. Medan hon manipulerar gruppens medlemmar dras hon in i de filosofiska idéerna hos deras andliga ledare — en eremit som skriver om neandertalare, civilisationskritik och mänsklighetens ursprung. Spänningsroman möter idéroman.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Nominerad till Bookerpriset 2024 och hyllad av bland andra <em>The New Yorker</em> och <em>London Review of Books</em>. Berömd för sin intelligens och sitt unika tonfall. En del läsare finner den intellektuellt distanserad, men den belönar den uppmärksamma läsaren rikligt.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En ovanlig och fascinerande roman som utmanar genregränser. Kushner skriver med kirurgisk precision och torr humor. Inte den mest emotionellt tillgängliga boken på listan, men en av de mest originella. För dig som gillar att bli intellektuellt provocerad.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Creation+Lake+Rachel+Kushner" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Creation+Lake+Rachel+Kushner" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="book-card">
+        <div class="book-rank">8</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">The Safekeep <em>(originaltitel: De bewaring)</em></div>
+                <div class="book-author">Yael van der Wouden</div>
+            </div>
+            <div class="stars">★★★★½</div>
+        </div>
+        <div class="book-meta">Översatt till svenska · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">Women's Prize 2025</span>
+            <span class="tag tag-genre">Historisk / Queer</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>1960-talets Nederländerna. Den pedantiska Isabel bor ensam i sin döda mors hus och lever ett kontrollerat liv — tills broderns flickvän Eva flyttar in och vänder allt upp och ned. En långsamt brinnande historia om begär, hemligheter och hur Förintelsens efterverkningar lever vidare i vardagen.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vann Women's Prize for Fiction 2025. Hyllad som en av de mest överraskande debuterna på länge — en roman som börjar som en stillsam hushållsberättelse och slutar som en jordbävning. Prisad för sin spänning och sitt subtila avslöjande av historiskt trauma.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En roman som kryper under huden. Van der Wouden bygger upp spänning med en tålmodighet som gör slutet förödande. Kontrasten mellan det prydliga yttre och det kaotiska inre är mästerligt hanterad. En bok som får dig att omvärdera allt du just läst när du når sista sidan.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=The+Safekeep+Yael+van+der+Wouden" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=The+Safekeep+Yael+van+der+Wouden" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="book-card">
+        <div class="book-rank">9</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Taiwan Travelogue <em>(originaltitel: 台灣漫遊錄)</em></div>
+                <div class="book-author">Yáng Shuāng-zǐ</div>
+            </div>
+            <div class="stars">★★★★½</div>
+        </div>
+        <div class="book-meta">Översatt från kinesiska · 2026 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">International Booker 2026</span>
+            <span class="tag tag-genre">Historisk / Queer</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>1930-talet: den unga japanska författaren Aoyama Chizuko reser till det japansk-ockuperade Taiwan. Hon har ingen lust att delta i officiella banketter — istället vill hon uppleva det verkliga ö-livet och smaka så mycket autentisk mat som möjligt. En bittersöt kärlekshistoria mellan två kvinnor, vävd genom mat, språk, historia och makt.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vann International Booker Prize 2026 — den första boken översatt från kinesiska att ta hem priset. Hyllad som en "deftly translated tale of food, love and history". Första taiwanesiska vinsten i prisets tioåriga historia.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En alldeles unik roman som använder mat och matlagning som ingång till kolonialism, identitet och förbjuden kärlek. Stilistiskt annorlunda och poetiskt skriven. En bok som vidgar ens litterära värld — och som dessutom gör en hungrig.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Taiwan+Travelogue+Yang" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Taiwan+Travelogue+Yang" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="book-card">
+        <div class="book-rank">10</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">The True True Story of Raja the Gullible (and His Mother)</div>
+                <div class="book-author">Rabih Alameddine</div>
+            </div>
+            <div class="stars">★★★★½</div>
+        </div>
+        <div class="book-meta">Tillgänglig på engelska via Bokus · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Internationell</span>
+            <span class="tag tag-award">National Book Award 2025</span>
+            <span class="tag tag-genre">Familjeroman / Humor</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>En mor och son delar en trång lägenhet i Beirut. Raja — godtrogen och drömsk — och hans viljestarka mamma navigerar Libanons kaotiska verklighet med humor och en orubblig kärlek som kompliceras av allt de inte säger till varandra. Alameddine blandar tragedi och komedi med mästerlig hand.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vann National Book Award for Fiction 2025 och PEN/Faulkner Award. NPR lyfte fram den som en av årets viktigaste romaner. Hyllad för sin humor, sitt hjärta och sin stilistiska uppfinningsrikedom. Svensk översättning inväntas.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Alameddine är en författare som förtjänar mycket större publik i Sverige. Den här romanen är rolig, rörande och formellt uppfinningsrik — en av de böcker som påminner om varför vi läser. Håll utkik efter svensk översättning, eller läs på engelska om du kan.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Raja+Gullible+Rabih+Alameddine" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Raja+Gullible+Rabih+Alameddine" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="book-card">
+        <div class="book-rank">11</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Ultravåld</div>
+                <div class="book-author">Tone Schunnesson</div>
+            </div>
+            <div class="stars">★★★★½</div>
+        </div>
+        <div class="book-meta">2026 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-swedish">Svensk</span>
+            <span class="tag tag-genre">Samtid / Politisk</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Schunnessons uppmärksammade roman utforskar våld i dess många former — strukturellt, personligt, politiskt. Med en intensiv och oförsonlig stil dissekerar hon maktrelationer och samhällets underytor. En av 2026 års mest diskuterade svenska romaner.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Bland de mest sålda skönlitterära böckerna 2026 enligt Bokus topplista. Hyllad för sin kompromisslösa hållning och sitt språk. Delar läsarna — vissa finner den briljant, andra provocerande — men ingen lämnas oberörd.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En svensk roman som kräver sin läsare men som belönar den som ger sig hän. Schunnesson skriver med en intensitet som är svår att matcha. Inte mysläsning, men viktig och engagerande litteratur som sätter fingret på något i vår tid.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Ultrav%C3%A5ld+Tone+Schunnesson" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Ultrav%C3%A5ld+Tone+Schunnesson" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="book-card">
+        <div class="book-rank">12</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Cahokia Jazz <em>(originaltitel: Cahokia Jazz)</em></div>
+                <div class="book-author">Francis Spufford</div>
+            </div>
+            <div class="stars">★★★★½</div>
+        </div>
+        <div class="book-meta">Översatt till svenska · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">Costa Book Award</span>
+            <span class="tag tag-genre">Alternativ historia / Noir</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>1920-talets USA, men i en alternativ verklighet där urbefolkningen aldrig utplånades. I staden Cahokia — en blomstrande metropol vid Mississippi — utreder en polis med blandad härkomst ett ritualmord som hotar att riva upp stadens bräckliga fred mellan kulturer. Jazz, noir och kontrafaktisk historia i ett.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p><em>The Times</em> och <em>The Guardian</em> hyllade världsbygget som "Tolkien-nivå". Vann Costa Book Award. Kritiker som normalt inte gillar alternativ historia blev frälsta. Enda invändningen: ibland prioriteras världsbygget framför karaktärerna.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Helt unik. Spufford har skapat en värld man inte vill lämna, och ställer frågor om kolonialism och kulturmöten som känns angelägna utan att bli didaktiska. En perfekt bok att ge bort till någon som "redan har läst allt" — för det här har de inte läst.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Cahokia+Jazz+Francis+Spufford" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Cahokia+Jazz+Francis+Spufford" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="book-card">
+        <div class="book-rank">13</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">The Land in Winter</div>
+                <div class="book-author">Andrew Miller</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">Översatt till svenska · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-award">Walter Scott Prize 2025</span>
+            <span class="tag tag-genre">Historisk fiction</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>En historisk roman som utforskar ett landskap i vinter — både bokstavligt och metaforiskt. Miller, känd för sin precisa prosa, skapar en berättelse om uthållighet, minne och vad som överlever när allt annat fryser bort.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vann Walter Scott Prize for Historical Fiction 2025. Prisad för sin atmosfäriska skildring och sin disciplinerade prosa. Miller jämförs med Hilary Mantel i sin förmåga att göra historia levande utan att romantisera den.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En stillsam men kraftfull roman för den som uppskattar historisk fiction med litterär tyngd. Miller skriver med en sorts kylig skönhet som passar ämnet perfekt. Inte den mest tillgängliga boken, men en av de mest givande för den tålmodiga läsaren.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=The+Land+in+Winter+Andrew+Miller" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=The+Land+in+Winter+Andrew+Miller" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="book-card">
+        <div class="book-rank">14</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Den stora cirkeln <em>(originaltitel: The Great Circle)</em></div>
+                <div class="book-author">Maggie Shipstead</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">Översatt till svenska · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-genre">Episk / Historisk</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Två parallella berättelser: flygpionjären Marian Graves som på 1950-talet försöker flyga jorden runt via polerna och försvinner, och Hollywood-skådespelerskan Hadley Baxter som i nutid ska spela Marian i en film. En storslagen roman om frihet, ambition och priset för att bryta sig loss.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Nominerad till Bookerpriset. Prisad för sitt svep och sin research, särskilt flygscenerna. Marian Graves räknas som en av de starkaste fiktiva karaktärerna på länge.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En bok för dig som saknar de stora, svepande romanerna. Shipstead skriver med en ambition och precision som påminner om Donna Tartt. Längden (600+ sidor) kan avskräcka, men det här är en av de böcker där man faktiskt inte vill att den ska ta slut.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Great+Circle+Maggie+Shipstead" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Great+Circle+Maggie+Shipstead" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="book-card">
+        <div class="book-rank">15</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">När tranorna flyger söderut <em>(originaltitel: När tranorna flyger söderut)</em></div>
+                <div class="book-author">Lisa Ridzén</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-swedish">Svensk</span>
+            <span class="tag tag-award">Bästsäljare</span>
+            <span class="tag tag-genre">Samtid / Feelgood</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>En storsäljare i Sverige som jämförts med Fredrik Backmans <em>En man som heter Ove</em>. En elegi över tidens gång, berättad genom vardagliga möten och livets stora övergångar. Varm, mänsklig och eftertänksam.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>En av Sveriges mest sålda romaner 2025. Läsarna älskar den — Backman-jämförelsen dyker upp överallt. Kritiker är något mer reserverade men erkänner bokens känslomässiga kraft och tillgänglighet.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Ibland är det viktigaste en bok kan göra att röra vid läsaren — och det gör den här. Inte den mest litterärt ambitiösa boken på listan, men en av de mest älskade. Perfekt att ge bort till någon som behöver en varm bok.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=N%C3%A4r+tranorna+flyger+s%C3%B6derut+Lisa+Ridz%C3%A9n" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=N%C3%A4r+tranorna+flyger+s%C3%B6derut+Lisa+Ridz%C3%A9n" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="book-card">
+        <div class="book-rank">16</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">The Adversary</div>
+                <div class="book-author">Michael Crummey</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">Tillgänglig på engelska · 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Internationell</span>
+            <span class="tag tag-award">Dublin Literary Award</span>
+            <span class="tag tag-genre">Historisk / Episk</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>I 1800-talets Newfoundland kämpar två rivaliserande familjer om makt, mark och överlevnad i en brutal och isolerad värld. Crummey målar ett storskaligt panorama av mänsklig envishet och det pris vi betalar för ambition och hämnd.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vann Dublin Literary Award 2025. Hyllad för sin episka berättarkraft och sitt suggestiva landskap. Jämförelser med Cormac McCarthy och Annie Proulx. En av de böcker som kritiker och läsare är eniga om.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En mäktig roman för den som gillar historisk fiction med literary quality. Crummey har en sällsynt förmåga att göra ett avlägset förflutet levande och relevant. Boken kräver en viss uthållighet men levererar en upplevelse som stannar kvar.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=The+Adversary+Michael+Crummey" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=The+Adversary+Michael+Crummey" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="book-card">
+        <div class="book-rank">17</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Vigil</div>
+                <div class="book-author">George Saunders</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">2026 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Internationell</span>
+            <span class="tag tag-genre">Satir / Fabel</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Saunders första roman sedan <em>Lincoln in the Bardo</em> (2018). En döende oljebolagschef får Scrooge-behandlingen när en kvinnas ande återvänder från dödsriket för att konfrontera honom. En satirisk fabel om girighet, ansvar och möjligheten till förändring i sista stund.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>En av 2026 års mest efterlängtade romaner. Saunders är allmänt betraktad som en av sin generations viktigaste amerikanska författare, och förväntningarna på hans återkomst till romanformen är enorma.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Saunders har en unik förmåga att vara rolig och djupt allvarlig på samma gång. Om han lyckas lika bra som med Lincoln in the Bardo blir det här en av årets viktigaste böcker. Håll utkik för svensk översättning.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Vigil+George+Saunders" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Vigil+George+Saunders" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="book-card">
+        <div class="book-rank">18</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Vi löser mord <em>(originaltitel: We Solve Murders)</em></div>
+                <div class="book-author">Richard Osman</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">Översatt av Leif Jacobsen · Forum, 2025 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Översatt</span>
+            <span class="tag tag-genre">Deckare / Humor</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Osmans nya serie (fristående från Torsdagsmordklubben) följer en pensionerad polis och hans svärdotter — en livvakt — som hamnar i en global mordgåta. Från engelska landsbygden till Sydostasien jagar de en mördare med charm, kvickhet och osannolika metoder.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Storsäljare internationellt. Recensenter berömmer Osmans förmåga att skriva genuint roliga deckare utan att tumma på plottet. Inte "stor litteratur", men det är ingen som klagar — det här är pur läsglädje.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Ibland behöver man bara en riktigt bra bok som gör en glad. Osman är mästare på att skapa karaktärer man genast tycker om, och tempot är perfekt. Idealisk semester- och hängmattebok.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Vi+l%C3%B6ser+mord+Richard+Osman" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Vi+l%C3%B6ser+mord+Richard+Osman" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="book-card">
+        <div class="book-rank">19</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">Ellen Lind har koll på läget</div>
+                <div class="book-author">Elin Randin</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">2026 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-swedish">Svensk</span>
+            <span class="tag tag-award">Bästsäljare 2026</span>
+            <span class="tag tag-genre">Samtid / Humor</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>En av 2026 års överraskningssuccéer. Ellen Lind kämpar med att hålla ihop vardagen — men som titeln antyder har hon (kanske) koll. En humoristisk och igenkännbar samtidsroman om livet som det ser ut för de flesta av oss.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Bland de mest sålda skönlitterära böckerna 2026 enligt Bokus. Läsare älskar den träffsäkra humorn och igenkänningen. En bok som sprider sig via mun-till-mun-rekommendationer.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>En bok som bevisar att humor och igenkänning fortfarande är underskattade litterära kvaliteter. Perfekt sommarläsning som dessutom har något att säga om hur vi lever idag. Lättillgänglig på bästa möjliga sätt.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=Ellen+Lind+har+koll+Elin+Randin" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=Ellen+Lind+har+koll+Elin+Randin" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="book-card">
+        <div class="book-rank">20</div>
+        <div class="book-header">
+            <div>
+                <div class="book-title">John of John</div>
+                <div class="book-author">Douglas Stuart</div>
+            </div>
+            <div class="stars">★★★★</div>
+        </div>
+        <div class="book-meta">2026 · Roman</div>
+        <div class="tags">
+            <span class="tag tag-translated">Internationell</span>
+            <span class="tag tag-genre">Litterär fiction / HBTQ+</span>
+        </div>
+        <div class="book-summary">
+            <div class="section-label">Handling</div>
+            <p>Bookerprisvinnaren Stuart (<em>Shuggie Bain</em>) återvänder med en roman förlagd till Skottlands avlägsna Hebriderna. En berättelse om identitet, familj, tro och hemhörighet — och om maskulinitet bland HBTQ-pojkar och män. Stuarts mest mogna verk hittills.</p>
+        </div>
+        <div class="book-reviews">
+            <div class="section-label">Recensionerna säger</div>
+            <p>Vald till Oprah's Book Club. En av 2026 års mest efterlängtade romaner. Stuart har redan bevisat sig med <em>Shuggie Bain</em> och <em>Young Mungo</em>, och förväntningarna är höga. Hittills har recensionerna varit starka.</p>
+        </div>
+        <div class="book-verdict">
+            <div class="section-label">Min bedömning</div>
+            <p>Stuart är en av vår tids viktigaste berättare om klass, sexualitet och tillhörighet. Om den här romanen håller samma nivå som hans tidigare verk — och allt tyder på det — är det en given must-read. Stuarts böcker översätts till 40+ språk, så svensk utgåva bör komma.</p>
+        </div>
+        <div class="buy-links">
+            <span class="buy-label">Köp den på:</span>
+            <a class="btn-bokus" href="https://www.bokus.com/cgi-bin/product_search.cgi?search_word=John+of+John+Douglas+Stuart" target="_blank">Bokus</a>
+            <a class="btn-adlibris" href="https://www.adlibris.com/se/sok?q=John+of+John+Douglas+Stuart" target="_blank">Adlibris</a>
+        </div>
+    </div>
+
+</div>
+
+</div> <!-- /main-layout -->
+
+<footer>
+    <p>Helens Boktips — Sammanställd juni 2026. Recensioner och bedömningar baserade på internationella och svenska källor.</p>
+    <p style="margin-top:0.5rem;">Vissa böcker kan ha något avvikande svenska titlar eller utgivningsdatum. Kontrollera tillgänglighet hos din bokhandlare eller ditt bibliotek.</p>
+    <p style="margin-top:0.5rem; font-size:0.8rem;">Källor: Bokus, Adlibris, The Guardian, NYT, NPR, SVT, DN, SvD, Goodreads, The Booker Prizes, Augustpriset.se</p>
+</footer>
+
+<script>
+(function() {
+    var STORAGE_KEY = "helens-boktips-read";
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) {}
+
+    var readCount = document.getElementById("read-count");
+    var checkboxes = document.querySelectorAll("#checklist input[type=checkbox]");
+    var bookCards = document.querySelectorAll(".book-card");
+
+    function updateCount() {
+        var count = 0;
+        for (var k in saved) { if (saved[k]) count++; }
+        readCount.textContent = count;
+    }
+
+    for (var i = 0; i < checkboxes.length; i++) {
+        var cb = checkboxes[i];
+        var idx = cb.getAttribute("data-book");
+        if (saved[idx]) {
+            cb.checked = true;
+            if (bookCards[idx]) bookCards[idx].classList.add("read");
+        }
+        cb.addEventListener("change", (function(checkbox, index) {
+            return function() {
+                saved[index] = checkbox.checked;
+                if (bookCards[index]) bookCards[index].classList.toggle("read", checkbox.checked);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(e) {}
+                updateCount();
+            };
+        })(cb, idx));
+    }
+
+    updateCount();
+})();
+</script>
+</body>
+</html>
