@@ -1097,13 +1097,13 @@
 
 <script>
 (function() {
-    var STORAGE_KEY = "helens-boktips-read";
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) {}
-
     var readCount = document.getElementById("read-count");
     var checkboxes = document.querySelectorAll("#checklist input[type=checkbox]");
     var bookCards = document.querySelectorAll(".book-card");
+    var saved = {};
+
+    var pathParts = window.location.pathname.split("/").filter(Boolean);
+    var userId = pathParts[0] || null;
 
     function updateCount() {
         var count = 0;
@@ -1111,24 +1111,46 @@
         readCount.textContent = count;
     }
 
-    for (var i = 0; i < checkboxes.length; i++) {
-        var cb = checkboxes[i];
-        var idx = cb.getAttribute("data-book");
-        if (saved[idx]) {
-            cb.checked = true;
-            if (bookCards[idx]) bookCards[idx].classList.add("read");
+    function applyState() {
+        for (var i = 0; i < checkboxes.length; i++) {
+            var idx = checkboxes[i].getAttribute("data-book");
+            checkboxes[i].checked = !!saved[idx];
+            if (bookCards[idx]) bookCards[idx].classList.toggle("read", !!saved[idx]);
         }
-        cb.addEventListener("change", (function(checkbox, index) {
+        updateCount();
+    }
+
+    function saveToServer() {
+        if (!userId) return;
+        fetch("/api/state/" + userId, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(saved)
+        });
+    }
+
+    function loadFromServer() {
+        if (!userId) return;
+        fetch("/api/state/" + userId)
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                saved = data || {};
+                applyState();
+            });
+    }
+
+    for (var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].addEventListener("change", (function(checkbox, index) {
             return function() {
                 saved[index] = checkbox.checked;
                 if (bookCards[index]) bookCards[index].classList.toggle("read", checkbox.checked);
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(e) {}
                 updateCount();
+                saveToServer();
             };
-        })(cb, idx));
+        })(checkboxes[i], checkboxes[i].getAttribute("data-book")));
     }
 
-    updateCount();
+    loadFromServer();
 })();
 </script>
 </body>
